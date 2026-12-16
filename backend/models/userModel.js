@@ -1,44 +1,46 @@
+
 const mongoose = require("mongoose");
 const { Schema } = mongoose;
 
-const UserSchema = new Schema({
-  timestamps: true,
-  username: {
-    type: String,
-    required: true,
-    unique: true,
-  },
-  email: {
-    type: String,
-    required: true,
-    unique: true,
-  },
-  password: {
-    type: String,
-  },
-  repositories: [
-    {
-      default: [],
-      type: Schema.Types.ObjectId,
-      ref: "Repository",
+const UserSchema = new Schema(
+  {
+    username: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true
     },
-  ],
-  followedUsers: [
-    {
-      default: [],
-      type: Schema.Types.ObjectId,
-      ref: "User",
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true
     },
-  ],
-  starRepos: [
-    {
-      default: [],
-      type: Schema.Types.ObjectId,
-      ref: "Repository",
+    password: {
+      type: String,
+      required: true
     },
-  ],
-});
+    repositories: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Repository"
+      }
+    ],
+    followedUsers: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "User"
+      }
+    ],
+    startRepos: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Repository"
+      }
+    ]
+  },
+  { timestamps: true }
+);
 
-const User = mongoose.model("User", UserSchema);
-
-module.exports = User;
+module.exports = mongoose.model("User", UserSchema);
